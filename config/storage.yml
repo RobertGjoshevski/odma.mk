@@ -21,12 +21,7 @@ local:
 #   credentials: <%= Rails.root.join("path/to/gcs.keyfile") %>
 #   bucket: your_own_bucket-<%= Rails.env %>
 
-# Cloudflare R2 (S3-compatible). Set ENV: R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_ACCOUNT_ID.
-cloudflare:
-  service: S3
-  access_key_id: <%= ENV.fetch("R2_ACCESS_KEY_ID", "") %>
-  secret_access_key: <%= ENV.fetch("R2_SECRET_ACCESS_KEY", "") %>
-  bucket: <%= ENV.fetch("R2_BUCKET", "odma") %>
-  region: auto
-  endpoint: <%= ENV["R2_ACCOUNT_ID"].present? ? "https://#{ENV['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com" : nil %>
-  force_path_style: true
+# mirror:
+#   service: Mirror
+#   primary: local
+#   mirrors: [ amazon, google, microsoft ]
