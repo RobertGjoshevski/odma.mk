@@ -1,0 +1,40 @@
+<div class="w-full">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <h1 class="font-bold text-4xl">odma.mk</h1>
+    <div class="flex gap-4">
+      <% if authenticated? %>
+        <%= link_to "Dashboard", dashboard_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+        <%= button_to "Sign out", session_path, method: :delete, class: "rounded-md px-3.5 py-2.5 border border-gray-400 hover:bg-gray-50" %>
+      <% else %>
+        <%= link_to "Sign in", new_session_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+        <%= link_to "Sign up", new_registration_path, class: "rounded-md px-3.5 py-2.5 border border-gray-400 hover:bg-gray-50 font-medium" %>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="text-gray-600 mb-8">Macedonian AI-powered marketplace for Instagram sellers.</p>
+
+  <% if @products.any? %>
+    <h2 class="font-bold text-xl mb-4">Products</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <% @products.each do |product| %>
+        <article class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition">
+          <%= link_to marketplace_product_path(product), class: "block" do %>
+            <% if product.main_image.attached? %>
+              <%= image_tag product.main_image.variant(resize_to_limit: [400, 400]), class: "w-full h-48 object-cover" %>
+            <% else %>
+              <div class="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-400">No image</div>
+            <% end %>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg"><%= product.name %></h3>
+              <p class="text-gray-600 mt-1"><%= number_to_currency(product.price, unit: " MKD", precision: 0, format: "%n%u") %></p>
+              <p class="text-sm text-gray-500"><%= product.category %></p>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-gray-500">No products listed yet.</p>
+  <% end %>
+</div>

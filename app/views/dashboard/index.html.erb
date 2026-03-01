@@ -1,0 +1,70 @@
+<div class="w-full max-w-5xl mx-auto">
+  <% if notice %>
+    <p class="py-2 px-3 bg-green-50 text-green-700 font-medium rounded-lg mb-4" id="notice"><%= notice %></p>
+  <% end %>
+  <% if alert %>
+    <p class="py-2 px-3 bg-red-50 text-red-600 font-medium rounded-lg mb-4" id="alert"><%= alert %></p>
+  <% end %>
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <h1 class="font-bold text-3xl">Dashboard</h1>
+    <div class="flex items-center gap-4">
+      <%= button_to "Sync from Instagram", dashboard_sync_path, method: :post, class: "rounded-md px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+      <%= link_to "Marketplace", root_path, class: "rounded-md px-4 py-2 border border-gray-400 hover:bg-gray-50" %>
+      <%= button_to "Sign out", session_path, method: :delete, class: "rounded-md px-4 py-2 text-gray-600 hover:bg-gray-100" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 mb-8 p-4 bg-gray-50 rounded-lg">
+    <p><strong>Store:</strong> <%= Current.user.store_name.presence || "—" %></p>
+    <p><strong>Instagram:</strong> <%= Current.user.instagram_handle.presence || "—" %></p>
+    <p><strong>Tier:</strong> <%= Current.user.free_tier? ? "Free" : (Current.user.basic_tier? ? "Basic" : "Pro") %></p>
+    <p><strong>Featured credits:</strong> <%= Current.user.featured_credits %></p>
+  </div>
+
+  <h2 class="font-bold text-xl mb-4">Your products</h2>
+  <% if @products.any? %>
+    <div class="overflow-x-auto">
+      <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="text-left py-3 px-4 border-b">Image</th>
+            <th class="text-left py-3 px-4 border-b">Name</th>
+            <th class="text-left py-3 px-4 border-b">Price (MKD)</th>
+            <th class="text-left py-3 px-4 border-b">Category</th>
+            <th class="text-left py-3 px-4 border-b">Status</th>
+            <th class="text-left py-3 px-4 border-b">Featured until</th>
+            <th class="text-left py-3 px-4 border-b">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @products.each do |product| %>
+            <tr class="border-b border-gray-200 hover:bg-gray-50">
+              <td class="py-3 px-4">
+                <% if product.main_image.attached? %>
+                  <%= image_tag product.main_image.variant(resize_to_limit: [80, 80]), class: "rounded" %>
+                <% else %>
+                  <span class="text-gray-400 text-sm">—</span>
+                <% end %>
+              </td>
+              <td class="py-3 px-4"><%= product.name %></td>
+              <td class="py-3 px-4"><%= product.price %></td>
+              <td class="py-3 px-4"><%= product.category %></td>
+              <td class="py-3 px-4"><%= product.status %></td>
+              <td class="py-3 px-4"><%= product.featured_until ? l(product.featured_until, format: :short) : "—" %></td>
+              <td class="py-3 px-4">
+                <% if Current.user.featured_credits > 0 %>
+                  <%= button_to "Boost", boost_product_path(product), method: :post, class: "text-sm rounded px-2 py-1 bg-amber-500 hover:bg-amber-600 text-white" %>
+                <% else %>
+                  <span class="text-gray-400 text-sm">No credits</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-gray-600">No products yet. Connect Instagram and click "Sync from Instagram" to import.</p>
+  <% end %>
+</div>
